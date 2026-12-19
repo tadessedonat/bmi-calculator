@@ -1,10 +1,9 @@
+import csv
 import tkinter as tk
-from tkinter import messagebox
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import datetime
-import csv
-from pathlib import Path
-
+from tkinter import messagebox
 
 # ---------------- CUSTOM EXCEPTIONS ----------------
 
@@ -69,7 +68,7 @@ def get_bmi_category(bmi: float) -> str:
 class Measurement:
     """Store and validate a person's measurements."""
 
-    def __init__(self, weight: float, height: float):
+    def __init__(self, weight: float, height: float) -> None:
         self.weight = weight
         self.height = height
 
@@ -124,7 +123,7 @@ class Record:
 class History:
     """Store and manage BMI calculation records."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.records: list[Record] = []
 
     def add(self, record: Record) -> None:
@@ -133,7 +132,7 @@ class History:
     def __len__(self) -> int:
         return len(self.records)
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[Record]:
         return iter(self.records)
 
     def __getitem__(self, index: int) -> Record:
@@ -156,10 +155,10 @@ class History:
 
 class App(tk.Tk):
     """Graphical BMI calculator application."""
-
-    def __init__(self):
+    
+    def __init__(self) -> None:
         super().__init__()
-        
+
         self.title("BMI Calculator")
         self.geometry("420x480")
         self.resizable(False, False)
