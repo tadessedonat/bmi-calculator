@@ -49,25 +49,31 @@ class BMIApp:
         subtitle.pack(pady=(0, 25))
 
         tk.Label(
-            root, text="Weight (kg)",
+            root,
+            text="Weight (kg)",
             font=("Arial", 12, "bold"),
             bg="#f1f5f9"
         ).pack()
 
         self.weight_entry = tk.Entry(
-            root, font=("Arial", 14), justify="center",
+            root,
+            font=("Arial", 14),
+            justify="center",
             width=22
         )
         self.weight_entry.pack(pady=8)
 
         tk.Label(
-            root, text="Height (metres)",
+            root,
+            text="Height (metres)",
             font=("Arial", 12, "bold"),
             bg="#f1f5f9"
         ).pack(pady=(12, 0))
 
         self.height_entry = tk.Entry(
-            root, font=("Arial", 14), justify="center",
+            root,
+            font=("Arial", 14),
+            justify="center",
             width=22
         )
         self.height_entry.pack(pady=8)
@@ -107,23 +113,45 @@ class BMIApp:
         footer.pack(side="bottom", pady=15)
 
     def calculate(self):
-        try:
-            weight = float(self.weight_entry.get())
-            height = float(self.height_entry.get())
+        weight_text = self.weight_entry.get().strip()
+        height_text = self.height_entry.get().strip()
 
-            bmi = calculate_bmi(weight, height)
-            category = get_bmi_category(bmi)
-
-            self.result_label.config(
-                text=f"Your BMI: {bmi:.2f}\nCategory: {category}",
-                fg="#15803d"
+        # Check for empty fields
+        if not weight_text or not height_text:
+            messagebox.showerror(
+                "Missing input",
+                "Please fill in both weight and height."
             )
+            return
+
+        # Check that inputs are numbers
+        try:
+            weight = float(weight_text)
+            height = float(height_text)
 
         except ValueError:
             messagebox.showerror(
                 "Invalid input",
-                "Please enter valid positive numbers for weight and height."
+                "Please enter numbers only for weight and height."
             )
+            return
+
+        # Check that values are positive
+        if weight <= 0 or height <= 0:
+            messagebox.showerror(
+                "Invalid values",
+                "Weight and height must be greater than zero."
+            )
+            return
+
+        # Calculate BMI
+        bmi = calculate_bmi(weight, height)
+        category = get_bmi_category(bmi)
+
+        self.result_label.config(
+            text=f"Your BMI: {bmi:.2f}\nCategory: {category}",
+            fg="#15803d"
+        )
 
 
 if __name__ == "__main__":
